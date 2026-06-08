@@ -1,0 +1,1503 @@
+{
+  "api_name": "beds24",
+  "base_url": "",
+  "description": "For more information see [wiki.beds24.com/index.php/API_V2.0](https://wiki.beds24.com/index.php/API_V2.0)",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "api_key",
+    "header": "organization",
+    "in": "header",
+    "env_vars": [
+      "BEDS24_ORGANIZATION"
+    ],
+    "env_var_specs": [
+      {
+        "name": "BEDS24_ORGANIZATION",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "accounts_create",
+      "description": "Alpha - Create or modify accounts. Returns array of AccountsCreateItem.",
+      "method": "POST",
+      "path": "/accounts",
+      "params": []
+    },
+    {
+      "name": "accounts_list",
+      "description": "Alpha - Get accounts. Optional: includeSubAccounts, includeUsage, includeLanguages. Returns the AccountsListResponse.",
+      "method": "GET",
+      "path": "/accounts",
+      "params": [
+        {
+          "name": "includeSubAccounts",
+          "type": "bool",
+          "location": "query",
+          "description": "Include sub accounts"
+        },
+        {
+          "name": "includeUsage",
+          "type": "bool",
+          "location": "query",
+          "description": "Include usage"
+        },
+        {
+          "name": "includeLanguages",
+          "type": "array",
+          "location": "query",
+          "description": "Include languages"
+        }
+      ]
+    },
+    {
+      "name": "authentication_delete",
+      "description": "Delete a refresh token. Destructive.",
+      "method": "DELETE",
+      "path": "/authentication/token",
+      "params": []
+    },
+    {
+      "name": "authentication_list",
+      "description": "Get information about a token and diagnostics. Returns the TokenDetails.",
+      "method": "GET",
+      "path": "/authentication/details",
+      "params": []
+    },
+    {
+      "name": "authentication_list-setup",
+      "description": "Note: Refresh tokens do not expire so long as they have been used within the past 30 days Codes can be generated here [https://beds24.com/control3.php?pagetype=apiv2](https://beds24.com/control3.php?pagetype=apiv2) Possible scopes are: bookings bookings-personal bookings-financial inventory properties accounts channels. Returns the RefreshToken.",
+      "method": "GET",
+      "path": "/authentication/setup",
+      "params": []
+    },
+    {
+      "name": "authentication_list-token",
+      "description": "Note: Refresh tokens do not expire so long as they have been used within the past 30 days. Returns the Token.",
+      "method": "GET",
+      "path": "/authentication/token",
+      "params": []
+    },
+    {
+      "name": "bookings_create",
+      "description": "To add a new info item to a booking, include it without an info item id To modify an info item, include the info item id with the code and/or text fields To delete an info item, include only the info item id. Returns array of BookingsCreateItem.",
+      "method": "POST",
+      "path": "/bookings",
+      "params": []
+    },
+    {
+      "name": "bookings_create-messages",
+      "description": "Send messages or mark them as read. Returns array of BookingsCreateMessagesItem.",
+      "method": "POST",
+      "path": "/bookings/messages",
+      "params": []
+    },
+    {
+      "name": "bookings_delete",
+      "description": "Delete bookings by id. Optional: id. Returns array of BookingsDeleteItem. Destructive.",
+      "method": "DELETE",
+      "path": "/bookings",
+      "params": [
+        {
+          "name": "id",
+          "type": "array",
+          "location": "query",
+          "description": "The booking ID. Multiple ids can be included."
+        }
+      ]
+    },
+    {
+      "name": "bookings_list",
+      "description": "By default only upcoming bookings will be returned. Optional: filter, propertyId, roomId (plus 21 more). Returns the BookingsListResponse.",
+      "method": "GET",
+      "path": "/bookings",
+      "params": [
+        {
+          "name": "filter",
+          "type": "string",
+          "location": "query",
+          "description": "arrivals - returns bookings arriving today departures - confirmed, new and request bookings departing today new - returns bookings created in the past 24 hours current - returns bookings with a check-in before or on today and a check out after or on today By default, filters will only return bookings with a status of of confirmed, new or request. All dates are in the property's time zone."
+        },
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Multiple propertyIds can be included"
+        },
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Multiple roomIds can be included"
+        },
+        {
+          "name": "id",
+          "type": "array",
+          "location": "query",
+          "description": "The booking ID. Multiple ids can be included."
+        },
+        {
+          "name": "masterId",
+          "type": "array",
+          "location": "query",
+          "description": "Multiple masterIds can be included"
+        },
+        {
+          "name": "apiReference",
+          "type": "array",
+          "location": "query",
+          "description": "Multiple apiReferences can be included"
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "location": "query",
+          "description": "The channel"
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with an arrival date matching this. YYYY-MM-DD"
+        },
+        {
+          "name": "arrivalFrom",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with an arrival date after this. YYYY-MM-DD"
+        },
+        {
+          "name": "arrivalTo",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with an arrival date before this. YYYY-MM-DD"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with an departure date matching this. YYYY-MM-DD"
+        },
+        {
+          "name": "departureFrom",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with an departure date after this. YYYY-MM-DD"
+        },
+        {
+          "name": "departureTo",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with an departure date before this. YYYY-MM-DD"
+        },
+        {
+          "name": "bookingTimeFrom",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with a booking time after this. YYYY-MM-DDTHH:MM:SS in UTC"
+        },
+        {
+          "name": "bookingTimeTo",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with a booking time before this. YYYY-MM-DDTHH:MM:SS in UTC"
+        },
+        {
+          "name": "modifiedFrom",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with a modified datetime after this. When bookings are created their modified time will be set to their created time. YYYY-MM-DDTHH:MM:SS"
+        },
+        {
+          "name": "modifiedTo",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings with a modified datetime before this. When bookings are created their modified time will be set to their created time. YYYY-MM-DDTHH:MM:SS"
+        },
+        {
+          "name": "searchString",
+          "type": "string",
+          "location": "query",
+          "description": "Gets bookings where the guest name, email, apiref or bookingId fields match this parameter."
+        },
+        {
+          "name": "includeInvoiceItems",
+          "type": "bool",
+          "location": "query",
+          "description": "Include invoice items"
+        },
+        {
+          "name": "includeInfoItems",
+          "type": "bool",
+          "location": "query",
+          "description": "Include info items"
+        },
+        {
+          "name": "includeGuests",
+          "type": "bool",
+          "location": "query",
+          "description": "Guest data requires the bookings-personal scope"
+        },
+        {
+          "name": "includeBookingGroup",
+          "type": "bool",
+          "location": "query",
+          "description": "Returns the bookingGroup field, which contains IDs of other bookings in the booking group"
+        },
+        {
+          "name": "status",
+          "type": "array",
+          "location": "query",
+          "description": "Will default to 'confirmed', 'request', 'new', 'black' and 'inquiry' if not specified"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "bookings_list-invoices",
+      "description": "Alpha - Get invoices. Optional: bookingId, page. Returns the BookingsListInvoicesResponse.",
+      "method": "GET",
+      "path": "/bookings/invoices",
+      "params": [
+        {
+          "name": "bookingId",
+          "type": "array",
+          "location": "query",
+          "description": "Booking id"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "bookings_list-messages",
+      "description": "Get messages. Optional: id, propertyId, roomId (plus 6 more). Returns the BookingsListMessagesResponse.",
+      "method": "GET",
+      "path": "/bookings/messages",
+      "params": [
+        {
+          "name": "id",
+          "type": "array",
+          "location": "query",
+          "description": "The message ID. Multiple ids can be included."
+        },
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Property id"
+        },
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Room id"
+        },
+        {
+          "name": "bookingId",
+          "type": "array",
+          "location": "query",
+          "description": "Booking id"
+        },
+        {
+          "name": "masterId",
+          "type": "array",
+          "location": "query",
+          "description": "Master id"
+        },
+        {
+          "name": "filter",
+          "type": "string",
+          "location": "query",
+          "description": "Filter"
+        },
+        {
+          "name": "maxAge",
+          "type": "int",
+          "location": "query",
+          "description": "The maximum age (in days) of messages to return. If set to 3, messages from more than 3 days ago will not be included."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "location": "query",
+          "description": "Returns only messages from one side of the conversation. E.g. if set to guest, only messages sent by a guest will be returned, messages sent by a host will be excluded."
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "bookings_update",
+      "description": "Make changes in all messages in a selection. Optional: messageId, propertyId, roomId (plus 3 more). Partial update.",
+      "method": "PATCH",
+      "path": "/bookings/messages",
+      "params": [
+        {
+          "name": "messageId",
+          "type": "array",
+          "location": "query",
+          "description": "Message id"
+        },
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Property id"
+        },
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Room id"
+        },
+        {
+          "name": "bookingId",
+          "type": "array",
+          "location": "query",
+          "description": "Booking id"
+        },
+        {
+          "name": "masterId",
+          "type": "array",
+          "location": "query",
+          "description": "Master id"
+        },
+        {
+          "name": "read",
+          "type": "bool",
+          "location": "body",
+          "description": "Read"
+        }
+      ]
+    },
+    {
+      "name": "channels_create",
+      "description": "Alpha - Perform actions at Airbnb. Returns array of ChannelsCreateItem.",
+      "method": "POST",
+      "path": "/channels/airbnb",
+      "params": []
+    },
+    {
+      "name": "channels_create-booking",
+      "description": "Alpha - Perform actions at Booking.com. Returns array of ChannelsCreateBookingItem.",
+      "method": "POST",
+      "path": "/channels/booking",
+      "params": []
+    },
+    {
+      "name": "channels_create-settings",
+      "description": "Alpha - Set channel settings. Returns array of ChannelsCreateSettingsItem.",
+      "method": "POST",
+      "path": "/channels/settings",
+      "params": []
+    },
+    {
+      "name": "channels_create-stripe",
+      "description": "Alpha - Perform actions at Stripe. Returns array of ChannelsCreateStripeItem.",
+      "method": "POST",
+      "path": "/channels/stripe",
+      "params": []
+    },
+    {
+      "name": "channels_list",
+      "description": "Alpha - Get channel settings. Required: propertyId. Optional: roomId, channel. Returns the ChannelsListResponse.",
+      "method": "GET",
+      "path": "/channels/settings",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Property id",
+          "required": true
+        },
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Room id"
+        },
+        {
+          "name": "channel",
+          "type": "array",
+          "location": "query",
+          "description": "Channel"
+        }
+      ]
+    },
+    {
+      "name": "channels_list-airbnb",
+      "description": "Note: the response will include additional data from Airbnb's API that is not specified in the example. Required: airbnbUserId. Optional: airbnbListingId, airbnbApiVersion. Returns the ChannelsListAirbnbResponse.",
+      "method": "GET",
+      "path": "/channels/airbnb/listings",
+      "params": [
+        {
+          "name": "airbnbUserId",
+          "type": "string",
+          "location": "query",
+          "description": "Airbnb user id",
+          "required": true
+        },
+        {
+          "name": "airbnbListingId",
+          "type": "string",
+          "location": "query",
+          "description": "If the airbnbListingId is not specified then all listings will be returned. Must be included to see room data."
+        },
+        {
+          "name": "airbnbApiVersion",
+          "type": "string",
+          "location": "query",
+          "description": "Airbnb api version"
+        }
+      ]
+    },
+    {
+      "name": "channels_list-airbnb-2",
+      "description": "Maxiumum of 100 reviews will be returned at once. Required: roomId. Returns the ChannelsListAirbnb2Response.",
+      "method": "GET",
+      "path": "/channels/airbnb/reviews",
+      "params": [
+        {
+          "name": "roomId",
+          "type": "int",
+          "location": "query",
+          "description": "Room id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "channels_list-airbnb-3",
+      "description": "Beta - Get all Airbnb user ids connected to an account. Returns the ChannelsListAirbnb3Response.",
+      "method": "GET",
+      "path": "/channels/airbnb/users",
+      "params": []
+    },
+    {
+      "name": "channels_list-booking",
+      "description": "Maxiumum of 100 reviews will be returned at once. Required: propertyId, from. Returns the ChannelsListBookingResponse.",
+      "method": "GET",
+      "path": "/channels/booking/reviews",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "int",
+          "location": "query",
+          "description": "Property id",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "Gets reviews made on or after this date. YYYY-MM-DD",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "channels_list-stripe",
+      "description": "Note: the response will include additional data from Stripe's API that is not specified in the example. Required: bookingId. Optional: stripeChargeId, stripeApiVersion. Returns the ChannelsListStripeResponse.",
+      "method": "GET",
+      "path": "/channels/stripe/charges",
+      "params": [
+        {
+          "name": "bookingId",
+          "type": "int",
+          "location": "query",
+          "description": "Booking id",
+          "required": true
+        },
+        {
+          "name": "stripeChargeId",
+          "type": "string",
+          "location": "query",
+          "description": "If not specified all charges will be returned"
+        },
+        {
+          "name": "stripeApiVersion",
+          "type": "string",
+          "location": "query",
+          "description": "Stripe api version"
+        }
+      ]
+    },
+    {
+      "name": "channels_list-stripe-2",
+      "description": "Note: the response will include additional data from Stripe's API that is not specified in the example. Required: bookingId. Optional: stripePaymentMethodId, stripeApiVersion. Returns the ChannelsListStripe2Response.",
+      "method": "GET",
+      "path": "/channels/stripe/paymentMethods",
+      "params": [
+        {
+          "name": "bookingId",
+          "type": "int",
+          "location": "query",
+          "description": "Booking id",
+          "required": true
+        },
+        {
+          "name": "stripePaymentMethodId",
+          "type": "string",
+          "location": "query",
+          "description": "Stripe payment method id"
+        },
+        {
+          "name": "stripeApiVersion",
+          "type": "string",
+          "location": "query",
+          "description": "Stripe api version"
+        }
+      ]
+    },
+    {
+      "name": "inventory_create",
+      "description": "For fixed prices only, daily prices can be set in /inventory/rooms/calendar To create a new fixed price, do not include the id field. Note that there is a maximum of 100 fixed prices per room. Returns array of InventoryCreateItem.",
+      "method": "POST",
+      "path": "/inventory/fixedPrices",
+      "params": []
+    },
+    {
+      "name": "inventory_create-rooms",
+      "description": "Values that are set in other places, such as per room, are not modified here - only values that you can see in the calendar. Returns array of InventoryCreateRoomsItem.",
+      "method": "POST",
+      "path": "/inventory/rooms/calendar",
+      "params": []
+    },
+    {
+      "name": "inventory_list",
+      "description": "Note: fixed price linking is not yet supported. Optional: id, roomId, propertyId (plus 2 more). Returns the InventoryListResponse.",
+      "method": "GET",
+      "path": "/inventory/fixedPrices",
+      "params": [
+        {
+          "name": "id",
+          "type": "array",
+          "location": "query",
+          "description": "The ID of the fixed price, multiple can be included"
+        },
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Multiple roomIds can be included"
+        },
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Multiple propertyIds can be included"
+        },
+        {
+          "name": "includeRateCodes",
+          "type": "bool",
+          "location": "query",
+          "description": "Include rate codes"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "inventory_list-rooms",
+      "description": "Get the availability status of dates. Optional: roomId, propertyId, startDate (plus 2 more). Returns the InventoryListRoomsResponse.",
+      "method": "GET",
+      "path": "/inventory/rooms/availability",
+      "params": [
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Room id"
+        },
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Property id"
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "location": "query",
+          "description": "The last night to be booked (i.e. the day before check-out)"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "inventory_list-rooms-2",
+      "description": "Values that are set in other places, such as per room, are not returned here - only values that you can see in the calendar (there is an exception with minStay and maxStay, if these are not set in the calendar then the minimum/maximum restrictions from the room will be returned). By default no data will be returned. You should include at least one includeX parameter. Required: startDate, endDate. Optional: roomId, propertyId, includeNumAvail (plus 8 more). Returns the InventoryListRooms2Response.",
+      "method": "GET",
+      "path": "/inventory/rooms/calendar",
+      "params": [
+        {
+          "name": "startDate",
+          "type": "string",
+          "location": "query",
+          "description": "Start date",
+          "required": true
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "location": "query",
+          "description": "End date",
+          "required": true
+        },
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Multiple roomIds can be included"
+        },
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Multiple propertyIds can be included"
+        },
+        {
+          "name": "includeNumAvail",
+          "type": "bool",
+          "location": "query",
+          "description": "Include the numAvail field in the response"
+        },
+        {
+          "name": "includeMinStay",
+          "type": "bool",
+          "location": "query",
+          "description": "Include the minStay field in the response"
+        },
+        {
+          "name": "includeMaxStay",
+          "type": "bool",
+          "location": "query",
+          "description": "Include the maxStay field in the response"
+        },
+        {
+          "name": "includeMultiplier",
+          "type": "bool",
+          "location": "query",
+          "description": "Include the multiplier field in the response"
+        },
+        {
+          "name": "includeOverride",
+          "type": "bool",
+          "location": "query",
+          "description": "Include the override fields in the response"
+        },
+        {
+          "name": "includePrices",
+          "type": "bool",
+          "location": "query",
+          "description": "Include the price fields in the response"
+        },
+        {
+          "name": "includeLinkedPrices",
+          "type": "bool",
+          "location": "query",
+          "description": "Include the linkedPrice fields in the response"
+        },
+        {
+          "name": "includeChannels",
+          "type": "bool",
+          "location": "query",
+          "description": "Includes channel specific information in the response"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "inventory_list-rooms-3",
+      "description": "Get offer based on specified criteria. Required: arrival, departure, numAdults. Optional: propertyId, roomId, offerId (plus 4 more). Returns the InventoryListRooms3Response.",
+      "method": "GET",
+      "path": "/inventory/rooms/offers",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Property id"
+        },
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Room id"
+        },
+        {
+          "name": "offerId",
+          "type": "array",
+          "location": "query",
+          "description": "Offer id"
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "query",
+          "description": "Arrival",
+          "required": true
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "query",
+          "description": "Departure",
+          "required": true
+        },
+        {
+          "name": "numAdults",
+          "type": "int",
+          "location": "query",
+          "description": "Num adults",
+          "required": true
+        },
+        {
+          "name": "numChildren",
+          "type": "int",
+          "location": "query",
+          "description": "Num children"
+        },
+        {
+          "name": "includeTexts",
+          "type": "array",
+          "location": "query",
+          "description": "includes descriptive texts in response for specified language. Use 2 character country code: ```?includeTexts=en```"
+        },
+        {
+          "name": "agentCode",
+          "type": "string",
+          "location": "query",
+          "description": "Agent code"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "inventory_list-rooms-4",
+      "description": "Beta - Get information about which dates units have bookings. Optional: roomId, propertyId, startDate (plus 2 more). Returns the InventoryListRooms4Response.",
+      "method": "GET",
+      "path": "/inventory/rooms/unitBookings",
+      "params": [
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Room id"
+        },
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Property id"
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "endDate",
+          "type": "string",
+          "location": "query",
+          "description": "The last night to be booked (i.e. the day before check-out)"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "organizations_list",
+      "description": "Coming soon. Returns the OrganizationsListResponse.",
+      "method": "GET",
+      "path": "/organizations/users",
+      "params": []
+    },
+    {
+      "name": "properties_create",
+      "description": "Beta - Create or modify properties. Returns array of PropertiesCreateItem.",
+      "method": "POST",
+      "path": "/properties",
+      "params": []
+    },
+    {
+      "name": "properties_delete",
+      "description": "Coming soon - Delete properties by id. Optional: id. Returns array of PropertiesDeleteItem. Destructive.",
+      "method": "DELETE",
+      "path": "/properties",
+      "params": [
+        {
+          "name": "id",
+          "type": "array",
+          "location": "query",
+          "description": "The property ID. Multiple ids can be included."
+        }
+      ]
+    },
+    {
+      "name": "properties_delete-rooms",
+      "description": "Coming soon - Delete rooms by id. Optional: id. Returns array of PropertiesDeleteRoomsItem. Destructive.",
+      "method": "DELETE",
+      "path": "/properties/rooms",
+      "params": [
+        {
+          "name": "id",
+          "type": "array",
+          "location": "query",
+          "description": "The room ID. Multiple ids can be included."
+        }
+      ]
+    },
+    {
+      "name": "properties_list",
+      "description": "Beta - Get properties matching specified criteria. Optional: id, includeLanguages, includeTexts (plus 8 more). Returns the PropertiesListResponse.",
+      "method": "GET",
+      "path": "/properties",
+      "params": [
+        {
+          "name": "id",
+          "type": "array",
+          "location": "query",
+          "description": "The property ID. Multiple ids can be included."
+        },
+        {
+          "name": "includeLanguages",
+          "type": "array",
+          "location": "query",
+          "description": "Include languages"
+        },
+        {
+          "name": "includeTexts",
+          "type": "array",
+          "location": "query",
+          "description": "Include texts"
+        },
+        {
+          "name": "includePictures",
+          "type": "bool",
+          "location": "query",
+          "description": "Include pictures"
+        },
+        {
+          "name": "includeOffers",
+          "type": "bool",
+          "location": "query",
+          "description": "Include offers"
+        },
+        {
+          "name": "includePriceRules",
+          "type": "bool",
+          "location": "query",
+          "description": "Include price rules"
+        },
+        {
+          "name": "includeUpsellItems",
+          "type": "bool",
+          "location": "query",
+          "description": "Include upsell items"
+        },
+        {
+          "name": "includeAllRooms",
+          "type": "bool",
+          "location": "query",
+          "description": "Include all rooms"
+        },
+        {
+          "name": "includeUnitDetails",
+          "type": "bool",
+          "location": "query",
+          "description": "By default only unit names are returned."
+        },
+        {
+          "name": "roomId",
+          "type": "array",
+          "location": "query",
+          "description": "Room id"
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "properties_list-rooms",
+      "description": "Coming soon - Get rooms matching specified criteria. Optional: id, propertyId, includeLanguages (plus 7 more). Returns the PropertiesListRoomsResponse.",
+      "method": "GET",
+      "path": "/properties/rooms",
+      "params": [
+        {
+          "name": "id",
+          "type": "array",
+          "location": "query",
+          "description": "The room ID. Multiple ids can be included."
+        },
+        {
+          "name": "propertyId",
+          "type": "array",
+          "location": "query",
+          "description": "Gets all rooms for the specified property. Multiples ids can be included."
+        },
+        {
+          "name": "includeLanguages",
+          "type": "array",
+          "location": "query",
+          "description": "Include languages"
+        },
+        {
+          "name": "includeTexts",
+          "type": "array",
+          "location": "query",
+          "description": "Include texts"
+        },
+        {
+          "name": "includePictures",
+          "type": "bool",
+          "location": "query",
+          "description": "Include pictures"
+        },
+        {
+          "name": "includeOffers",
+          "type": "bool",
+          "location": "query",
+          "description": "Include offers"
+        },
+        {
+          "name": "includePriceRules",
+          "type": "bool",
+          "location": "query",
+          "description": "Include price rules"
+        },
+        {
+          "name": "includeUpsellItems",
+          "type": "bool",
+          "location": "query",
+          "description": "Include upsell items"
+        },
+        {
+          "name": "includeUnitDetails",
+          "type": "bool",
+          "location": "query",
+          "description": "By default only unit names are returned."
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Get a page of items beyond the first"
+        }
+      ]
+    },
+    {
+      "name": "webhooks-bookings_create",
+      "description": "Configure under Settings -\u003e Properties -\u003e Access -\u003e Booking Webhook. Optional: booking, infoItems, invoiceItems (plus 3 more).",
+      "method": "POST",
+      "path": "Webhooks - bookings",
+      "params": [
+        {
+          "name": "booking-allow-auto-action",
+          "wire_name": "booking.allowAutoAction",
+          "type": "string",
+          "location": "body",
+          "description": "Allow auto action"
+        },
+        {
+          "name": "booking-allow-cancellation-type",
+          "wire_name": "booking.allowCancellation.type",
+          "type": "string",
+          "location": "body",
+          "description": "Type"
+        },
+        {
+          "name": "booking-allow-channel-update",
+          "wire_name": "booking.allowChannelUpdate",
+          "type": "string",
+          "location": "body",
+          "description": "Allow channel update"
+        },
+        {
+          "name": "booking-allow-review",
+          "wire_name": "booking.allowReview",
+          "type": "string",
+          "location": "body",
+          "description": "Allow review"
+        },
+        {
+          "name": "booking-api-message",
+          "wire_name": "booking.apiMessage",
+          "type": "string",
+          "location": "body",
+          "description": "Api message"
+        },
+        {
+          "name": "booking-api-reference",
+          "wire_name": "booking.apiReference",
+          "type": "string",
+          "location": "body",
+          "description": "Api reference"
+        },
+        {
+          "name": "booking-api-source",
+          "wire_name": "booking.apiSource",
+          "type": "string",
+          "location": "body",
+          "description": "Api source"
+        },
+        {
+          "name": "booking-api-source-id",
+          "wire_name": "booking.apiSourceId",
+          "type": "int",
+          "location": "body",
+          "description": "Api source id"
+        },
+        {
+          "name": "booking-arrival",
+          "wire_name": "booking.arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival"
+        },
+        {
+          "name": "booking-arrival-time",
+          "wire_name": "booking.arrivalTime",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival time"
+        },
+        {
+          "name": "booking-booking-group-ids",
+          "wire_name": "booking.bookingGroup.ids",
+          "type": "array",
+          "location": "body",
+          "description": "Ids"
+        },
+        {
+          "name": "booking-booking-group-master",
+          "wire_name": "booking.bookingGroup.master",
+          "type": "int",
+          "location": "body",
+          "description": "Master"
+        },
+        {
+          "name": "booking-booking-time",
+          "wire_name": "booking.bookingTime",
+          "type": "string",
+          "location": "body",
+          "description": "Booking time"
+        },
+        {
+          "name": "booking-cancel-time",
+          "wire_name": "booking.cancelTime",
+          "type": "string",
+          "location": "body",
+          "description": "Cancel time"
+        },
+        {
+          "name": "booking-channel",
+          "wire_name": "booking.channel",
+          "type": "string",
+          "location": "body",
+          "description": "Channel"
+        },
+        {
+          "name": "booking-comments",
+          "wire_name": "booking.comments",
+          "type": "string",
+          "location": "body",
+          "description": "Comments"
+        },
+        {
+          "name": "booking-commission",
+          "wire_name": "booking.commission",
+          "type": "int",
+          "location": "body",
+          "description": "Commission"
+        },
+        {
+          "name": "booking-country",
+          "wire_name": "booking.country",
+          "type": "string",
+          "location": "body",
+          "description": "Country"
+        },
+        {
+          "name": "booking-country2",
+          "wire_name": "booking.country2",
+          "type": "string",
+          "location": "body",
+          "description": "Country2"
+        },
+        {
+          "name": "booking-custom1",
+          "wire_name": "booking.custom1",
+          "type": "string",
+          "location": "body",
+          "description": "Custom1"
+        },
+        {
+          "name": "booking-custom10",
+          "wire_name": "booking.custom10",
+          "type": "string",
+          "location": "body",
+          "description": "Custom10"
+        },
+        {
+          "name": "booking-custom2",
+          "wire_name": "booking.custom2",
+          "type": "string",
+          "location": "body",
+          "description": "Custom2"
+        },
+        {
+          "name": "booking-custom3",
+          "wire_name": "booking.custom3",
+          "type": "string",
+          "location": "body",
+          "description": "Custom3"
+        },
+        {
+          "name": "booking-custom4",
+          "wire_name": "booking.custom4",
+          "type": "string",
+          "location": "body",
+          "description": "Custom4"
+        },
+        {
+          "name": "booking-custom5",
+          "wire_name": "booking.custom5",
+          "type": "string",
+          "location": "body",
+          "description": "Custom5"
+        },
+        {
+          "name": "booking-custom6",
+          "wire_name": "booking.custom6",
+          "type": "string",
+          "location": "body",
+          "description": "Custom6"
+        },
+        {
+          "name": "booking-custom7",
+          "wire_name": "booking.custom7",
+          "type": "string",
+          "location": "body",
+          "description": "Custom7"
+        },
+        {
+          "name": "booking-custom8",
+          "wire_name": "booking.custom8",
+          "type": "string",
+          "location": "body",
+          "description": "Custom8"
+        },
+        {
+          "name": "booking-custom9",
+          "wire_name": "booking.custom9",
+          "type": "string",
+          "location": "body",
+          "description": "Custom9"
+        },
+        {
+          "name": "booking-departure",
+          "wire_name": "booking.departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure"
+        },
+        {
+          "name": "booking-deposit",
+          "wire_name": "booking.deposit",
+          "type": "int",
+          "location": "body",
+          "description": "Deposit"
+        },
+        {
+          "name": "booking-flag-color",
+          "wire_name": "booking.flagColor",
+          "type": "string",
+          "location": "body",
+          "description": "Flag color"
+        },
+        {
+          "name": "booking-flag-text",
+          "wire_name": "booking.flagText",
+          "type": "string",
+          "location": "body",
+          "description": "Flag text"
+        },
+        {
+          "name": "booking-group-note",
+          "wire_name": "booking.groupNote",
+          "type": "string",
+          "location": "body",
+          "description": "Group note"
+        },
+        {
+          "name": "booking-id",
+          "wire_name": "booking.id",
+          "type": "int",
+          "location": "body",
+          "description": "Id"
+        },
+        {
+          "name": "booking-invoicee-id",
+          "wire_name": "booking.invoiceeId",
+          "type": "string",
+          "location": "body",
+          "description": "Invoicee id"
+        },
+        {
+          "name": "booking-lang",
+          "wire_name": "booking.lang",
+          "type": "string",
+          "location": "body",
+          "description": "Lang"
+        },
+        {
+          "name": "booking-master-id",
+          "wire_name": "booking.masterId",
+          "type": "int",
+          "location": "body",
+          "description": "Master id"
+        },
+        {
+          "name": "booking-message",
+          "wire_name": "booking.message",
+          "type": "string",
+          "location": "body",
+          "description": "Message"
+        },
+        {
+          "name": "booking-modified-time",
+          "wire_name": "booking.modifiedTime",
+          "type": "string",
+          "location": "body",
+          "description": "Modified time"
+        },
+        {
+          "name": "booking-notes",
+          "wire_name": "booking.notes",
+          "type": "string",
+          "location": "body",
+          "description": "Notes"
+        },
+        {
+          "name": "booking-num-adult",
+          "wire_name": "booking.numAdult",
+          "type": "int",
+          "location": "body",
+          "description": "Num adult"
+        },
+        {
+          "name": "booking-num-child",
+          "wire_name": "booking.numChild",
+          "type": "int",
+          "location": "body",
+          "description": "Num child"
+        },
+        {
+          "name": "booking-offer-id",
+          "wire_name": "booking.offerId",
+          "type": "int",
+          "location": "body",
+          "description": "Offer id"
+        },
+        {
+          "name": "booking-pcibooking-token",
+          "wire_name": "booking.pcibookingToken",
+          "type": "string",
+          "location": "body",
+          "description": "Pcibooking token"
+        },
+        {
+          "name": "booking-price",
+          "wire_name": "booking.price",
+          "type": "int",
+          "location": "body",
+          "description": "Price"
+        },
+        {
+          "name": "booking-property-id",
+          "wire_name": "booking.propertyId",
+          "type": "int",
+          "location": "body",
+          "description": "Property id"
+        },
+        {
+          "name": "booking-rate-description",
+          "wire_name": "booking.rateDescription",
+          "type": "string",
+          "location": "body",
+          "description": "Rate description"
+        },
+        {
+          "name": "booking-reference",
+          "wire_name": "booking.reference",
+          "type": "string",
+          "location": "body",
+          "description": "Reference"
+        },
+        {
+          "name": "booking-referer",
+          "wire_name": "booking.referer",
+          "type": "string",
+          "location": "body",
+          "description": "Referer"
+        },
+        {
+          "name": "booking-referer-editable",
+          "wire_name": "booking.refererEditable",
+          "type": "string",
+          "location": "body",
+          "description": "Referer editable"
+        },
+        {
+          "name": "booking-room-id",
+          "wire_name": "booking.roomId",
+          "type": "int",
+          "location": "body",
+          "description": "Room id"
+        },
+        {
+          "name": "booking-room-qty",
+          "wire_name": "booking.roomQty",
+          "type": "int",
+          "location": "body",
+          "description": "Room qty"
+        },
+        {
+          "name": "booking-status",
+          "wire_name": "booking.status",
+          "type": "string",
+          "location": "body",
+          "description": "Status"
+        },
+        {
+          "name": "booking-status-code",
+          "wire_name": "booking.statusCode",
+          "type": "int",
+          "location": "body",
+          "description": "Status code"
+        },
+        {
+          "name": "booking-stripe-token",
+          "wire_name": "booking.stripeToken",
+          "type": "string",
+          "location": "body",
+          "description": "Stripe token"
+        },
+        {
+          "name": "booking-sub-status",
+          "wire_name": "booking.subStatus",
+          "type": "string",
+          "location": "body",
+          "description": "Sub status"
+        },
+        {
+          "name": "booking-tax",
+          "wire_name": "booking.tax",
+          "type": "int",
+          "location": "body",
+          "description": "Tax"
+        },
+        {
+          "name": "booking-unit-id",
+          "wire_name": "booking.unitId",
+          "type": "int",
+          "location": "body",
+          "description": "Unit id"
+        },
+        {
+          "name": "booking-voucher",
+          "wire_name": "booking.voucher",
+          "type": "string",
+          "location": "body",
+          "description": "Voucher"
+        },
+        {
+          "name": "infoItems",
+          "type": "array",
+          "location": "body",
+          "description": "Info items"
+        },
+        {
+          "name": "invoiceItems",
+          "type": "array",
+          "location": "body",
+          "description": "Invoice items"
+        },
+        {
+          "name": "messages",
+          "type": "array",
+          "location": "body",
+          "description": "Messages"
+        },
+        {
+          "name": "retries",
+          "type": "int",
+          "location": "body",
+          "description": "Retries"
+        },
+        {
+          "name": "timeStamp",
+          "type": "string",
+          "location": "body",
+          "description": "Time stamp"
+        }
+      ]
+    }
+  ]
+}

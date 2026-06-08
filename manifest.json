@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "beds24-pp-mcp",
+  "display_name": "Beds24",
+  "version": "0.0.0",
+  "description": "For more information see [wiki.beds24.com/index.php/API_V2.0](https://wiki.beds24.com/index.php/API_V2.0)",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/beds24-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/beds24-pp-mcp",
+      "args": [],
+      "env": {
+        "BEDS24_ORGANIZATION": "${user_config.beds24_organization}"
+      }
+    }
+  },
+  "user_config": {
+    "beds24_organization": {
+      "type": "string",
+      "title": "BEDS24_ORGANIZATION",
+      "description": "Sets BEDS24_ORGANIZATION for the Beds24 MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

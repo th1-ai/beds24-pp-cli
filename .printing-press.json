@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-08T11:02:15.710524Z",
+  "printing_press_version": "4.24.0",
+  "api_name": "beds24",
+  "display_name": "Beds24",
+  "cli_name": "beds24-pp-cli",
+  "creator": {
+    "handle": "PiersThackray",
+    "name": "DigiGrowthAgency"
+  },
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "beds24-openapi.yaml",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:722988b381b65b25bf0889180933599d6e5ad42682403697d7576dd01d6e0a9e",
+  "run_id": "20260608-130147",
+  "description": "For more information see [wiki.beds24.com/index.php/API_V2.0](https://wiki.beds24.com/index.php/API_V2.0)",
+  "mcp_binary": "beds24-pp-mcp",
+  "mcp_tool_count": 38,
+  "mcp_ready": "full",
+  "api_version": "3.0.0",
+  "auth_type": "api_key",
+  "auth_env_vars": [
+    "BEDS24_ORGANIZATION"
+  ]
+}
